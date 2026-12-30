@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "engineStatus": "NOT TESTED",
+  "note": "Golden vectors for Stage 1/9 implementation. Not executed tests.",
+  "vectors": [
+    {
+      "id": "D01",
+      "name": "regular_supporting",
+      "input": {
+        "areaScaled": 4000,
+        "minutesPerSquareMeter": 2,
+        "bathrooms": 1,
+        "minutesPerBathroom": 15,
+        "rooms": 2,
+        "minutesPerRoom": 5,
+        "roomsAdditive": false,
+        "crewSize": 2,
+        "efficiencyBps": 9000,
+        "setupMinutes": 15,
+        "cleanupMinutes": 10,
+        "minimumDurationMinutes": 90,
+        "schedulingBufferMinutes": 15
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "areaPart": 80,
+          "bathroomPart": 15,
+          "roomPart": 0,
+          "addonPart": 0,
+          "workloadMinutes": 95,
+          "adjustedWorkload": 95,
+          "coreDuration": 53,
+          "travelMinutesSeparate": 0
+        },
+        "estimatedDurationMinutes": 78,
+        "reservedDurationMinutes": 105,
+        "slotMinutes": 105
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D02",
+      "name": "fractional_area",
+      "input": {
+        "areaScaled": 4050,
+        "minutesPerSquareMeter": 2,
+        "bathrooms": 1,
+        "minutesPerBathroom": 15,
+        "crewSize": 2,
+        "efficiencyBps": 9000,
+        "setupMinutes": 15,
+        "cleanupMinutes": 10,
+        "minimumDurationMinutes": 90,
+        "schedulingBufferMinutes": 15
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "areaPart": 81,
+          "bathroomPart": 15,
+          "roomPart": 0,
+          "addonPart": 0,
+          "workloadMinutes": 96,
+          "adjustedWorkload": 96,
+          "coreDuration": 54,
+          "travelMinutesSeparate": 0
+        },
+        "estimatedDurationMinutes": 79,
+        "reservedDurationMinutes": 105,
+        "slotMinutes": 105
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D03",
+      "name": "rooms_not_double_counted",
+      "input": {
+        "areaScaled": 4000,
+        "minutesPerSquareMeter": 2,
+        "rooms": 3,
+        "minutesPerRoom": 8,
+        "roomsAdditive": false,
+        "crewSize": 1,
+        "efficiencyBps": 10000,
+        "setupMinutes": 0,
+        "cleanupMinutes": 0,
+        "minimumDurationMinutes": 0,
+        "schedulingBufferMinutes": 0
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "areaPart": 80,
+          "bathroomPart": 0,
+          "roomPart": 0,
+          "addonPart": 0,
+          "workloadMinutes": 80,
+          "adjustedWorkload": 80,
+          "coreDuration": 80,
+          "travelMinutesSeparate": 0
+        },
+        "estimatedDurationMinutes": 80,
+        "reservedDurationMinutes": 80,
+        "slotMinutes": 80
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D04",
+      "name": "rooms_additive_explicit",
+      "input": {
+        "areaScaled": 4000,
+        "minutesPerSquareMeter": 2,
+        "rooms": 3,
+        "minutesPerRoom": 8,
+        "roomsAdditive": true,
+        "crewSize": 1,
+        "efficiencyBps": 10000,
+        "setupMinutes": 0,
+        "cleanupMinutes": 0,
+        "minimumDurationMinutes": 0,
+        "schedulingBufferMinutes": 0
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "areaPart": 80,
+          "bathroomPart": 0,
+          "roomPart": 24,
+          "addonPart": 0,
+          "workloadMinutes": 104,
+          "adjustedWorkload": 104,
+          "coreDuration": 104,
+          "travelMinutesSeparate": 0
+        },
+        "estimatedDurationMinutes": 104,
+        "reservedDurationMinutes": 104,
+        "slotMinutes": 104
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D05",
+      "name": "complexity",
+      "input": {
+        "areaScaled": 4000,
+        "minutesPerSquareMeter": 2,
+        "complexityBps": 12500,
+        "crewSize": 2,
+        "efficiencyBps": 9000,
+        "setupMinutes": 15,
+        "cleanupMinutes": 10,
+        "minimumDurationMinutes": 90,
+        "schedulingBufferMinutes": 15
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "areaPart": 80,
+          "bathroomPart": 0,
+          "roomPart": 0,
+          "addonPart": 0,
+          "workloadMinutes": 80,
+          "adjustedWorkload": 100,
+          "coreDuration": 56,
+          "travelMinutesSeparate": 0
+        },
+        "estimatedDurationMinutes": 81,
+        "reservedDurationMinutes": 105,
+        "slotMinutes": 105
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D06",
+      "name": "addons",
+      "input": {
+        "areaScaled": 4000,
+        "minutesPerSquareMeter": 2,
+        "addons": [
+          {
+            "quantity": 4,
+            "workMinutes": 10
+          }
+        ],
+        "crewSize": 2,
+        "efficiencyBps": 9000,
+        "setupMinutes": 15,
+        "cleanupMinutes": 10,
+        "minimumDurationMinutes": 90,
+        "schedulingBufferMinutes": 15
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "areaPart": 80,
+          "bathroomPart": 0,
+          "roomPart": 0,
+          "addonPart": 40,
+          "workloadMinutes": 120,
+          "adjustedWorkload": 120,
+          "coreDuration": 67,
+          "travelMinutesSeparate": 0
+        },
+        "estimatedDurationMinutes": 92,
+        "reservedDurationMinutes": 107,
+        "slotMinutes": 107
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D07",
+      "name": "tz_example_480",
+      "input": {
+        "fixedWorkMinutes": 480,
+        "areaScaled": 0,
+        "minutesPerSquareMeter": 0,
+        "crewSize": 2,
+        "efficiencyBps": 9000,
+        "setupMinutes": 0,
+        "cleanupMinutes": 0,
+        "minimumDurationMinutes": 0,
+        "schedulingBufferMinutes": 30
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "areaPart": 0,
+          "bathroomPart": 0,
+          "roomPart": 0,
+          "addonPart": 0,
+          "workloadMinutes": 480,
+          "adjustedWorkload": 480,
+          "coreDuration": 267,
+          "travelMinutesSeparate": 0
+        },
+        "estimatedDurationMinutes": 267,
+        "reservedDurationMinutes": 297,
+        "slotMinutes": 297
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D08",
+      "name": "crew_zero",
+      "input": {
+        "areaScaled": 4000,
+        "minutesPerSquareMeter": 2,
+        "crewSize": 0,
+        "efficiencyBps": 9000
+      },
+      "expected": {
+        "ok": false,
+        "error": "CREW_SIZE_INVALID",
+        "intermediate": {},
+        "estimated": null,
+        "reserved": null
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D09",
+      "name": "efficiency_not_linear",
+      "input": {
+        "fixedWorkMinutes": 480,
+        "crewSize": 4,
+        "efficiencyBps": 8000,
+        "setupMinutes": 0,
+        "cleanupMinutes": 0,
+        "minimumDurationMinutes": 0,
+        "schedulingBufferMinutes": 0
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "areaPart": 0,
+          "bathroomPart": 0,
+          "roomPart": 0,
+          "addonPart": 0,
+          "workloadMinutes": 480,
+          "adjustedWorkload": 480,
+          "coreDuration": 150,
+          "travelMinutesSeparate": 0
+        },
+        "estimatedDurationMinutes": 150,
+        "reservedDurationMinutes": 150,
+        "slotMinutes": 150
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D10",
+      "name": "minimum_duration",
+      "input": {
+        "areaScaled": 1000,
+        "minutesPerSquareMeter": 2,
+        "crewSize": 2,
+        "efficiencyBps": 9000,
+        "setupMinutes": 15,
+        "cleanupMinutes": 10,
+        "minimumDurationMinutes": 90,
+        "schedulingBufferMinutes": 15
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "areaPart": 20,
+          "bathroomPart": 0,
+          "roomPart": 0,
+          "addonPart": 0,
+          "workloadMinutes": 20,
+          "adjustedWorkload": 20,
+          "coreDuration": 12,
+          "travelMinutesSeparate": 0
+        },
+        "estimatedDurationMinutes": 37,
+        "reservedDurationMinutes": 105,
+        "slotMinutes": 105
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D11",
+      "name": "travel_separate",
+      "input": {
+        "areaScaled": 4000,
+        "minutesPerSquareMeter": 2,
+        "crewSize": 2,
+        "efficiencyBps": 9000,
+        "setupMinutes": 15,
+        "cleanupMinutes": 10,
+        "minimumDurationMinutes": 90,
+        "schedulingBufferMinutes": 15,
+        "travelMinutes": 25
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "areaPart": 80,
+          "bathroomPart": 0,
+          "roomPart": 0,
+          "addonPart": 0,
+          "workloadMinutes": 80,
+          "adjustedWorkload": 80,
+          "coreDuration": 45,
+          "travelMinutesSeparate": 25
+        },
+        "estimatedDurationMinutes": 70,
+        "reservedDurationMinutes": 105,
+        "slotMinutes": 130
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D12",
+      "name": "missing_optional_rooms_default_zero",
+      "input": {
+        "areaScaled": 3000,
+        "minutesPerSquareMeter": 4,
+        "crewSize": 2,
+        "efficiencyBps": 9000,
+        "setupMinutes": 20,
+        "cleanupMinutes": 15,
+        "minimumDurationMinutes": 150,
+        "schedulingBufferMinutes": 20
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "areaPart": 120,
+          "bathroomPart": 0,
+          "roomPart": 0,
+          "addonPart": 0,
+          "workloadMinutes": 120,
+          "adjustedWorkload": 120,
+          "coreDuration": 67,
+          "travelMinutesSeparate": 0
+        },
+        "estimatedDurationMinutes": 102,
+        "reservedDurationMinutes": 170,
+        "slotMinutes": 170
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D13",
+      "name": "negative_area",
+      "input": {
+        "areaScaled": -100,
+        "minutesPerSquareMeter": 2,
+        "crewSize": 2,
+        "efficiencyBps": 9000
+      },
+      "expected": {
+        "ok": false,
+        "error": "NEGATIVE_QUANTITY",
+        "intermediate": {},
+        "estimated": null,
+        "reserved": null
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D14",
+      "name": "invalid_complexity",
+      "input": {
+        "areaScaled": 4000,
+        "minutesPerSquareMeter": 2,
+        "complexityBps": 5000,
+        "crewSize": 2,
+        "efficiencyBps": 9000
+      },
+      "expected": {
+        "ok": false,
+        "error": "COMPLEXITY_INVALID",
+        "intermediate": {},
+        "estimated": null,
+        "reserved": null
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D15",
+      "name": "three_person_post_renovation",
+      "input": {
+        "areaScaled": 6000,
+        "minutesPerSquareMeter": 6,
+        "bathrooms": 2,
+        "minutesPerBathroom": 30,
+        "fixedWorkMinutes": 40,
+        "complexityBps": 12500,
+        "crewSize": 3,
+        "efficiencyBps": 8500,
+        "setupMinutes": 25,
+        "cleanupMinutes": 20,
+        "minimumDurationMinutes": 180,
+        "schedulingBufferMinutes": 30,
+        "travelMinutes": 20
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "areaPart": 360,
+          "bathroomPart": 60,
+          "roomPart": 0,
+          "addonPart": 0,
+          "workloadMinutes": 460,
+          "adjustedWorkload": 575,
+          "coreDuration": 226,
+          "travelMinutesSeparate": 20
+        },
+        "estimatedDurationMinutes": 271,
+        "reservedDurationMinutes": 301,
+        "slotMinutes": 321
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "D16",
+      "name": "ceil_not_half_up",
+      "input": {
+        "fixedWorkMinutes": 100,
+        "crewSize": 3,
+        "efficiencyBps": 10000,
+        "setupMinutes": 0,
+        "cleanupMinutes": 0,
+        "minimumDurationMinutes": 0,
+        "schedulingBufferMinutes": 0
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "areaPart": 0,
+          "bathroomPart": 0,
+          "roomPart": 0,
+          "addonPart": 0,
+          "workloadMinutes": 100,
+          "adjustedWorkload": 100,
+          "coreDuration": 34,
+          "travelMinutesSeparate": 0
+        },
+        "estimatedDurationMinutes": 34,
+        "reservedDurationMinutes": 34,
+        "slotMinutes": 34
+      },
+      "status": "NOT TESTED"
+    }
+  ]
+}

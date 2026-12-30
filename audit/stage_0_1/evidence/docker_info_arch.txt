@@ -1,0 +1,5 @@
+timestamp: 2026-12-29T19:51:48+0500
+command: docker info --format OS={{.OperatingSystem}} Arch={{.Architecture}} NCPU={{.NCPU}} Mem={{.MemTotal}} Driver={{.Driver}}
+-----
+OS=Docker Desktop Arch=aarch64 NCPU=15 Mem=8318779392 Driver=overlayfs
+exit: 0

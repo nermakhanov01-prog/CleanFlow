@@ -1,0 +1,41 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+secrets/
+credentials.json
+
+# dependencies and build
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# logs and temp
+*.log
+npm-debug.log*
+.DS_Store
+.tmp/
+tmp/
+*.swp
+
+# user / local data
+.data/
+uploads/
+media/
+playwright-report/
+test-results/
+audit/stage_0_1/evidence/*.tmp
+
+# prisma
+prisma/*.db
+prisma/*.db-journal

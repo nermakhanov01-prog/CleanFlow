@@ -1,0 +1,19 @@
+                                            version                                             
+------------------------------------------------------------------------------------------------
+ PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+(1 row)
+
+CREATE EXTENSION
+CREATE TABLE
+ALTER TABLE
+INSERT 0 2
+DO
+UPDATE 1
+INSERT 0 1
+  status   |        start_at        |         end_at         
+-----------+------------------------+------------------------
+ CANCELLED | 2026-12-30 10:00:00+00 | 2026-12-30 12:00:00+00
+ ACTIVE    | 2026-12-30 10:30:00+00 | 2026-12-30 11:30:00+00
+ ACTIVE    | 2026-12-30 12:00:00+00 | 2026-12-30 14:00:00+00
+(3 rows)
+

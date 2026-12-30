@@ -1,0 +1,29 @@
+timestamp: 2026-12-29T19:51:53+0500
+=== port 3060 ===
+status=FREE
+=== port 5438 ===
+status=FREE
+=== port 8001 ===
+COMMAND    PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+com.docke 4392    a  160u  IPv6 0x3c139e021be5fcb7      0t0  TCP *:8001 (LISTEN)
+status=LISTEN
+=== port 18001 ===
+COMMAND    PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+com.docke 4392    a  144u  IPv4 0x763b03bbf116c520      0t0  TCP 127.0.0.1:18001 (LISTEN)
+status=LISTEN
+=== port 3005 ===
+COMMAND    PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+com.docke 4392    a   96u  IPv4 0xf93743c095e4aa4b      0t0  TCP 127.0.0.1:3005 (LISTEN)
+status=LISTEN
+=== port 3040 ===
+COMMAND    PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+com.docke 4392    a  139u  IPv4 0xd5ea0962b7a41196      0t0  TCP 127.0.0.1:3040 (LISTEN)
+status=LISTEN
+=== port 5436 ===
+COMMAND    PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+com.docke 4392    a  146u  IPv4 0xfae8b529b3e1a24d      0t0  TCP 127.0.0.1:5436 (LISTEN)
+status=LISTEN
+=== port 3000 ===
+status=FREE
+=== port 5432 ===
+status=FREE

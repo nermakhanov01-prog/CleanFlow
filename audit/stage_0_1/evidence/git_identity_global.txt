@@ -1,0 +1,5 @@
+timestamp: 2026-12-29T19:51:49+0500
+command: git config --global --list
+-----
+fatal: unable to read config file '/Users/a/.gitconfig': No such file or directory
+exit: 128

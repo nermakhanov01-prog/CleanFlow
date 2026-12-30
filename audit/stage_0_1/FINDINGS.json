@@ -1,0 +1,36 @@
+{
+  "stage": "0.1",
+  "verdict": "PARTIAL",
+  "canonicalWorkspace": "/Users/a/Developer/Projects/CleanFlow",
+  "stage1": "NOT STARTED",
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "BLOCKED",
+      "title": "Git identity missing",
+      "detail": "Local repository initialized. Baseline commit not created because user deferred name/email. Global git config was not changed.",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "F02",
+      "severity": "INFO",
+      "title": "Auth live integration deferred",
+      "detail": "Auth Service is STAGING READY. Audience cleanflow was not created. Modes mock/dev_stub/auth_service specified.",
+      "status": "DEFERRED"
+    },
+    {
+      "id": "F03",
+      "severity": "INFO",
+      "title": "Application not implemented",
+      "detail": "Build, runtime and tests are NOT TESTED.",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "F04",
+      "severity": "INFO",
+      "title": "Cursor workspace still Desktop until user reopens canonical path",
+      "detail": "Canonical files are in /Users/a/Developer/Projects/CleanFlow. Desktop copy preserved.",
+      "status": "PASS"
+    }
+  ]
+}

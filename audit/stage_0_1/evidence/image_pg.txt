@@ -1,0 +1,5 @@
+timestamp: 2026-12-29T19:51:50+0500
+command: docker image inspect postgres:16.16-alpine --format Id={{.Id}} RepoTags={{json .RepoTags}} RepoDigests={{json .RepoDigests}} Arch={{.Architecture}} Os={{.Os}} Created={{.Created}}
+-----
+Id=sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93 RepoTags=["postgres:16.16-alpine","postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93"] RepoDigests=["postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93"] Arch=arm64 Os=linux Created=2026-12-16T02:25:10.144737275Z
+exit: 0

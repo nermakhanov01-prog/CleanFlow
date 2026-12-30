@@ -1,0 +1,56 @@
+timestamp: 2026-12-29T19:51:53+0500
+command: docker ps --format {{.Names}} {{.Ports}}
+-----
+auth00d-email-worker 8000/tcp
+auth00d-backend 127.0.0.1:18001->8000/tcp
+auth00d-frontend 127.0.0.1:18080->8080/tcp
+ai_memory_budget_48d1-provider 127.0.0.1:18095->8080/tcp
+ai_memory_budget_48d1-gateway 127.0.0.1:18094->8080/tcp
+ai_memory_budget_48d1-postgres 127.0.0.1:55476->5432/tcp
+auth00d-postgres 127.0.0.1:15432->5432/tcp
+ai-media-studio-frontend-1 127.0.0.1:3030->8080/tcp
+ai-media-studio-worker-1 8000/tcp
+ai-media-studio-backend-1 127.0.0.1:8030->8000/tcp
+ai-media-studio-test-postgres-1 5432/tcp
+ai-media-studio-test-valkey-1 6379/tcp
+ai_memory_budget_48d_v-app 127.0.0.1:8115->8090/tcp
+ai_memory_budget_48d_v-gateway 127.0.0.1:18092->8080/tcp
+ai_memory_budget_48d_v-provider 127.0.0.1:18093->8080/tcp
+ai_memory_budget_48d_v-postgres 127.0.0.1:55475->5432/tcp
+ai_memory_budget_48d-app 127.0.0.1:8114->8090/tcp
+auth00d-mailpit 127.0.0.1:11025->1025/tcp, 127.0.0.1:18025->8025/tcp
+auth00d-valkey 127.0.0.1:16379->6379/tcp
+ai_memory_budget_48d-gateway 127.0.0.1:18090->8080/tcp
+ai_memory_budget_48d-provider 127.0.0.1:18091->8080/tcp
+ai_memory_budget_48d-postgres 127.0.0.1:55474->5432/tcp
+ai_memory_security_48c1_v-app 127.0.0.1:8113->8090/tcp
+ai_memory_security_48c1_v-postgres 127.0.0.1:55473->5432/tcp
+ai_memory_security_48c1-postgres 127.0.0.1:55472->5432/tcp
+ai_memory_security_48c-postgres 127.0.0.1:55468->5432/tcp
+prokatdesk-app 127.0.0.1:3050->3000/tcp
+prokatdesk-worker 3000/tcp
+prokatdesk-postgres 127.0.0.1:5437->5432/tcp
+ams-pytest-vk 6379/tcp
+ams-pytest-pg 5432/tcp
+ai-media-studio-postgres-1 5432/tcp
+mebelcalc-app 127.0.0.1:3040->3000/tcp
+mebelcalc-postgres 127.0.0.1:5436->5432/tcp
+open-webui 127.0.0.1:3005->8080/tcp
+tandyr-backend 0.0.0.0:8020->8000/tcp, [::]:8020->8000/tcp
+tandyr-frontend 0.0.0.0:3020->3000/tcp, [::]:3020->3000/tcp
+ai-media-studio-valkey-1 6379/tcp
+tandyr-postgres 127.0.0.1:5435->5432/tcp
+lightcrm-frontend 0.0.0.0:3010->3000/tcp, [::]:3010->3000/tcp
+lightcrm-backend 0.0.0.0:8010->8000/tcp, [::]:8010->8000/tcp
+lightcrm-postgres 127.0.0.1:5434->5432/tcp
+services-auth-email-worker-1 8000/tcp
+services-auth-frontend-1 0.0.0.0:3001->8080/tcp, [::]:3001->8080/tcp
+services-auth-backend-1 0.0.0.0:8001->8000/tcp, [::]:8001->8000/tcp
+services-ai-memory-1 0.0.0.0:8090->8090/tcp, [::]:8090->8090/tcp
+services-ai-gateway-1 0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+services-audio-transcription-1 0.0.0.0:8083->8083/tcp, [::]:8083->8083/tcp
+services-auth-postgres-1 5432/tcp
+services-memory-postgres-1 5432/tcp
+services-mailpit-1 0.0.0.0:1025->1025/tcp, [::]:1025->1025/tcp, 0.0.0.0:8025->8025/tcp, [::]:8025->8025/tcp
+services-auth-valkey-1 6379/tcp
+exit: 0

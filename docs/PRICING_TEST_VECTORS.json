@@ -1,0 +1,1097 @@
+{
+  "schemaVersion": 1,
+  "engineStatus": "NOT TESTED",
+  "note": "Golden vectors for Stage 1 implementation. Not executed tests.",
+  "money": {
+    "currency": "KZT",
+    "minorUnit": "tiyn",
+    "json": "amountMinor string"
+  },
+  "rounding": "ROUND_HALF_UP",
+  "vectors": [
+    {
+      "id": "P01",
+      "name": "regular_cleaning",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "minServiceMinor": 800000
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 40,
+          "rawBaseMinor": "1400000",
+          "afterComplexityMinor": "1400000",
+          "baseAmountMinor": "1400000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "1400000",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "1400000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "1400000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P02",
+      "name": "fractional_area",
+      "input": {
+        "quantityScaled": 4050,
+        "quantityScale": 100,
+        "unitPriceMinor": 35000,
+        "minQuantityScaled": 100,
+        "minServiceMinor": 0
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 4050,
+          "rawBaseMinor": "1417500",
+          "afterComplexityMinor": "1417500",
+          "baseAmountMinor": "1417500",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "1417500",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "1417500",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "1417500"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P03",
+      "name": "minimum_service_price",
+      "input": {
+        "quantityScaled": 10,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "minServiceMinor": 800000
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 10,
+          "rawBaseMinor": "350000",
+          "afterComplexityMinor": "350000",
+          "baseAmountMinor": "800000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "800000",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "800000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "800000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P04",
+      "name": "minimum_order_price",
+      "input": {
+        "quantityScaled": 10,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "minServiceMinor": 0,
+        "minOrderMinor": 1000000
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 10,
+          "rawBaseMinor": "350000",
+          "afterComplexityMinor": "350000",
+          "baseAmountMinor": "350000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "350000",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "350000",
+          "minOrderAdjustmentMinor": "650000",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "1000000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P05",
+      "name": "complexity_factor",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "complexityBps": 12500
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 40,
+          "rawBaseMinor": "1400000",
+          "afterComplexityMinor": "1750000",
+          "baseAmountMinor": "1750000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "1750000",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "1750000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "1750000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P06",
+      "name": "one_addon",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "addons": [
+          {
+            "id": "windows",
+            "quantity": 4,
+            "unitPriceMinor": 70000,
+            "includedQty": 0
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 40,
+          "rawBaseMinor": "1400000",
+          "afterComplexityMinor": "1400000",
+          "baseAmountMinor": "1400000",
+          "extrasMinor": "280000",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "1680000",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "1680000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": [
+            {
+              "id": "windows",
+              "chargeableQty": 4,
+              "amountMinor": "280000"
+            }
+          ]
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "1680000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P07",
+      "name": "several_addons",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "addons": [
+          {
+            "id": "windows",
+            "quantity": 4,
+            "unitPriceMinor": 70000
+          },
+          {
+            "id": "oven",
+            "quantity": 1,
+            "unitPriceMinor": 400000
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 40,
+          "rawBaseMinor": "1400000",
+          "afterComplexityMinor": "1400000",
+          "baseAmountMinor": "1400000",
+          "extrasMinor": "680000",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "2080000",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "2080000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": [
+            {
+              "id": "windows",
+              "chargeableQty": 4,
+              "amountMinor": "280000"
+            },
+            {
+              "id": "oven",
+              "chargeableQty": 1,
+              "amountMinor": "400000"
+            }
+          ]
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "2080000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P08",
+      "name": "urgency",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "urgency": true,
+        "urgencyFeeMinor": 300000
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 40,
+          "rawBaseMinor": "1400000",
+          "afterComplexityMinor": "1400000",
+          "baseAmountMinor": "1400000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "300000",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "1700000",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "1700000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "1700000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P09",
+      "name": "travel",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "travelFeeMinor": 200000,
+        "remotenessFeeMinor": 150000
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 40,
+          "rawBaseMinor": "1400000",
+          "afterComplexityMinor": "1400000",
+          "baseAmountMinor": "1400000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "200000",
+          "remotenessFeeMinor": "150000",
+          "afterFeesMinor": "1750000",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "1750000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "1750000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P10",
+      "name": "percent_discount",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "discounts": [
+          {
+            "id": "p10",
+            "type": "PERCENT",
+            "percentBps": 1000,
+            "autoApply": true
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 40,
+          "rawBaseMinor": "1400000",
+          "afterComplexityMinor": "1400000",
+          "baseAmountMinor": "1400000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "1400000",
+          "appliedDiscounts": [
+            {
+              "id": "p10",
+              "amountMinor": "140000"
+            }
+          ],
+          "discountTotalMinor": "140000",
+          "afterDiscountMinor": "1260000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "1260000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P11",
+      "name": "fixed_discount",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "discounts": [
+          {
+            "id": "f500",
+            "type": "FIXED",
+            "amountMinor": 50000,
+            "autoApply": true
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 40,
+          "rawBaseMinor": "1400000",
+          "afterComplexityMinor": "1400000",
+          "baseAmountMinor": "1400000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "1400000",
+          "appliedDiscounts": [
+            {
+              "id": "f500",
+              "amountMinor": "50000"
+            }
+          ],
+          "discountTotalMinor": "50000",
+          "afterDiscountMinor": "1350000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "1350000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P12",
+      "name": "discount_conflict_max_wins",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "discounts": [
+          {
+            "id": "p10",
+            "type": "PERCENT",
+            "percentBps": 1000,
+            "autoApply": true
+          },
+          {
+            "id": "f2000",
+            "type": "FIXED",
+            "amountMinor": 200000,
+            "autoApply": true
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 40,
+          "rawBaseMinor": "1400000",
+          "afterComplexityMinor": "1400000",
+          "baseAmountMinor": "1400000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "1400000",
+          "appliedDiscounts": [
+            {
+              "id": "f2000",
+              "amountMinor": "200000"
+            }
+          ],
+          "discountTotalMinor": "200000",
+          "afterDiscountMinor": "1200000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "1200000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P13",
+      "name": "discount_greater_than_total",
+      "input": {
+        "quantityScaled": 10,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "minServiceMinor": 0,
+        "discounts": [
+          {
+            "id": "fbig",
+            "type": "FIXED",
+            "amountMinor": 9000000,
+            "autoApply": true
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 10,
+          "rawBaseMinor": "350000",
+          "afterComplexityMinor": "350000",
+          "baseAmountMinor": "350000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "350000",
+          "appliedDiscounts": [
+            {
+              "id": "fbig",
+              "amountMinor": "350000"
+            }
+          ],
+          "discountTotalMinor": "350000",
+          "afterDiscountMinor": "0",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "0"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P14",
+      "name": "half_tiyn_rounding",
+      "input": {
+        "quantityScaled": 1,
+        "quantityScale": 1,
+        "unitPriceMinor": 1,
+        "complexityBps": 15000,
+        "minServiceMinor": 0
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 1,
+          "rawBaseMinor": "1",
+          "afterComplexityMinor": "2",
+          "baseAmountMinor": "2",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "2",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "2",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "2"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P15",
+      "name": "zero_quantity",
+      "input": {
+        "quantityScaled": 0,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000
+      },
+      "expected": {
+        "ok": false,
+        "error": "ZERO_QUANTITY",
+        "total": null,
+        "intermediate": {}
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P16",
+      "name": "negative_quantity",
+      "input": {
+        "quantityScaled": -5,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000
+      },
+      "expected": {
+        "ok": false,
+        "error": "NEGATIVE_QUANTITY",
+        "total": null,
+        "intermediate": {}
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P17",
+      "name": "negative_price",
+      "input": {
+        "quantityScaled": 10,
+        "quantityScale": 1,
+        "unitPriceMinor": -1
+      },
+      "expected": {
+        "ok": false,
+        "error": "NEGATIVE_PRICE",
+        "total": null,
+        "intermediate": {}
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P18",
+      "name": "invalid_complexity",
+      "input": {
+        "quantityScaled": 10,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "complexityBps": 9000
+      },
+      "expected": {
+        "ok": false,
+        "error": "COMPLEXITY_INVALID",
+        "total": null,
+        "intermediate": {}
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P19",
+      "name": "very_large_amount",
+      "input": {
+        "quantityScaled": 1000000,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "minServiceMinor": 0
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 1000000,
+          "rawBaseMinor": "35000000000",
+          "afterComplexityMinor": "35000000000",
+          "baseAmountMinor": "35000000000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "35000000000",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "35000000000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "35000000000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P20",
+      "name": "stale_pricing_version",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "pricingVersionActive": false
+      },
+      "expected": {
+        "ok": false,
+        "error": "PRICING_VERSION_NOT_ACTIVE",
+        "total": null,
+        "intermediate": {}
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P21",
+      "name": "quote_input_changed",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "quoteReuse": "INPUT_MISMATCH"
+      },
+      "expected": {
+        "ok": false,
+        "error": "QUOTE_INPUT_MISMATCH",
+        "total": null,
+        "intermediate": {}
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P22",
+      "name": "quote_reuse_already_used",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "quoteReuse": "ALREADY_USED"
+      },
+      "expected": {
+        "ok": false,
+        "error": "QUOTE_ALREADY_USED",
+        "total": null,
+        "intermediate": {}
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P23",
+      "name": "incompatible_addon",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "addons": [
+          {
+            "id": "sofa",
+            "quantity": 1,
+            "unitPriceMinor": 800000,
+            "compatible": false
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": "ADDON_INCOMPATIBLE",
+        "total": null,
+        "intermediate": {}
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P24",
+      "name": "unauthorized_discount",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "requestedDiscountIds": [
+          "loyal"
+        ],
+        "discounts": [
+          {
+            "id": "loyal",
+            "type": "PERCENT",
+            "percentBps": 1500,
+            "allowed": false
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": "DISCOUNT_NOT_ALLOWED",
+        "total": null,
+        "intermediate": {}
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P25",
+      "name": "individual_quote",
+      "input": {
+        "pricingMode": "INDIVIDUAL_QUOTE",
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 0
+      },
+      "expected": {
+        "ok": false,
+        "error": "INDIVIDUAL_QUOTE",
+        "total": null,
+        "intermediate": {}
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P26",
+      "name": "included_addon_volume",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "addons": [
+          {
+            "id": "windows",
+            "quantity": 2,
+            "unitPriceMinor": 70000,
+            "includedQty": 2
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 40,
+          "rawBaseMinor": "1400000",
+          "afterComplexityMinor": "1400000",
+          "baseAmountMinor": "1400000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "1400000",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "1400000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": [
+            {
+              "id": "windows",
+              "chargeableQty": 0,
+              "amountMinor": "0"
+            }
+          ]
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "1400000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P27",
+      "name": "discount_then_min_order_adjustment",
+      "input": {
+        "quantityScaled": 10,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "minServiceMinor": 0,
+        "minOrderMinor": 400000,
+        "discounts": [
+          {
+            "id": "p10",
+            "type": "PERCENT",
+            "percentBps": 1000,
+            "autoApply": true
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 10,
+          "rawBaseMinor": "350000",
+          "afterComplexityMinor": "350000",
+          "baseAmountMinor": "350000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "350000",
+          "appliedDiscounts": [
+            {
+              "id": "p10",
+              "amountMinor": "35000"
+            }
+          ],
+          "discountTotalMinor": "35000",
+          "afterDiscountMinor": "315000",
+          "minOrderAdjustmentMinor": "85000",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "400000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P28",
+      "name": "expired_quote",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "quoteReuse": "EXPIRED"
+      },
+      "expected": {
+        "ok": false,
+        "error": "QUOTE_EXPIRED",
+        "total": null,
+        "intermediate": {}
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P29",
+      "name": "stacked_discounts_explicit",
+      "input": {
+        "quantityScaled": 40,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "discountStacking": true,
+        "discounts": [
+          {
+            "id": "p10",
+            "type": "PERCENT",
+            "percentBps": 1000,
+            "autoApply": true
+          },
+          {
+            "id": "f100",
+            "type": "FIXED",
+            "amountMinor": 10000,
+            "autoApply": true
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 40,
+          "rawBaseMinor": "1400000",
+          "afterComplexityMinor": "1400000",
+          "baseAmountMinor": "1400000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "1400000",
+          "appliedDiscounts": [
+            {
+              "id": "p10",
+              "amountMinor": "140000"
+            },
+            {
+              "id": "f100",
+              "amountMinor": "10000"
+            }
+          ],
+          "discountTotalMinor": "150000",
+          "afterDiscountMinor": "1250000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "1250000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P30",
+      "name": "min_qty_normalization",
+      "input": {
+        "quantityScaled": 5,
+        "quantityScale": 1,
+        "minQuantityScaled": 20,
+        "unitPriceMinor": 35000,
+        "minServiceMinor": 0
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 20,
+          "rawBaseMinor": "700000",
+          "afterComplexityMinor": "700000",
+          "baseAmountMinor": "700000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "700000",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "700000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "700000"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P31",
+      "name": "half_up_area_fraction",
+      "input": {
+        "quantityScaled": 101,
+        "quantityScale": 100,
+        "unitPriceMinor": 35000,
+        "minQuantityScaled": 100,
+        "minServiceMinor": 0
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 101,
+          "rawBaseMinor": "35350",
+          "afterComplexityMinor": "35350",
+          "baseAmountMinor": "35350",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "35350",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "35350",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "35350"
+        }
+      },
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "P32",
+      "name": "complexity_and_min_service",
+      "input": {
+        "quantityScaled": 10,
+        "quantityScale": 1,
+        "unitPriceMinor": 35000,
+        "complexityBps": 15000,
+        "minServiceMinor": 800000
+      },
+      "expected": {
+        "ok": true,
+        "error": null,
+        "intermediate": {
+          "billableQuantityScaled": 10,
+          "rawBaseMinor": "350000",
+          "afterComplexityMinor": "525000",
+          "baseAmountMinor": "800000",
+          "extrasMinor": "0",
+          "urgencyFeeMinor": "0",
+          "travelFeeMinor": "0",
+          "remotenessFeeMinor": "0",
+          "afterFeesMinor": "800000",
+          "appliedDiscounts": [],
+          "discountTotalMinor": "0",
+          "afterDiscountMinor": "800000",
+          "minOrderAdjustmentMinor": "0",
+          "addonLines": []
+        },
+        "total": {
+          "currency": "KZT",
+          "amountMinor": "800000"
+        }
+      },
+      "status": "NOT TESTED"
+    }
+  ]
+}

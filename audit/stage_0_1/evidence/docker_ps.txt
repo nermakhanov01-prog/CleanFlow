@@ -1,0 +1,57 @@
+timestamp: 2026-12-29T19:51:53+0500
+command: docker ps --format table {{.Names}}\t{{.Status}}\t{{.Ports}}\t{{.Image}}
+-----
+NAMES                                STATUS                       PORTS                                                                                      IMAGE
+auth00d-email-worker                 Up 2 minutes (healthy)       8000/tcp                                                                                   auth00d-backend:stage00d
+auth00d-backend                      Up 2 minutes (healthy)       127.0.0.1:18001->8000/tcp                                                                  auth00d-backend:stage00d
+auth00d-frontend                     Up 2 minutes (healthy)       127.0.0.1:18080->8080/tcp                                                                  auth00d-frontend:stage00d
+ai_memory_budget_48d1-provider       Up 5 minutes                 127.0.0.1:18095->8080/tcp                                                                  python:3.12-slim
+ai_memory_budget_48d1-gateway        Up 5 minutes                 127.0.0.1:18094->8080/tcp                                                                  python:3.12-slim
+ai_memory_budget_48d1-postgres       Up 5 minutes (healthy)       127.0.0.1:55476->5432/tcp                                                                  pgvector/pgvector:pg16
+auth00d-postgres                     Up 6 minutes                 127.0.0.1:15432->5432/tcp                                                                  auth00d-postgres:stage00d
+ai-media-studio-frontend-1           Up 8 minutes (healthy)       127.0.0.1:3030->8080/tcp                                                                   ai-media-studio/frontend:local
+ai-media-studio-worker-1             Up 32 minutes (healthy)      8000/tcp                                                                                   b021606fb9a6
+ai-media-studio-backend-1            Up 33 minutes (healthy)      127.0.0.1:8030->8000/tcp                                                                   b021606fb9a6
+ai-media-studio-test-postgres-1      Up 40 minutes (healthy)      5432/tcp                                                                                   postgres:16.16-alpine
+ai-media-studio-test-valkey-1        Up 40 minutes (healthy)      6379/tcp                                                                                   valkey/valkey:8.1.13-alpine
+ai_memory_budget_48d_v-app           Up 47 minutes (healthy)      127.0.0.1:8115->8090/tcp                                                                   ai-memory-budget48d-accept:local
+ai_memory_budget_48d_v-gateway       Up About an hour             127.0.0.1:18092->8080/tcp                                                                  python:3.12-slim
+ai_memory_budget_48d_v-provider      Up About an hour             127.0.0.1:18093->8080/tcp                                                                  python:3.12-slim
+ai_memory_budget_48d_v-postgres      Up About an hour (healthy)   127.0.0.1:55475->5432/tcp                                                                  pgvector/pgvector:pg16
+ai_memory_budget_48d-app             Up About an hour (healthy)   127.0.0.1:8114->8090/tcp                                                                   bbe7db2ac4da
+auth00d-mailpit                      Up About an hour (healthy)   127.0.0.1:11025->1025/tcp, 127.0.0.1:18025->8025/tcp                                       axllent/mailpit:v1.35.1
+auth00d-valkey                       Up About an hour             127.0.0.1:16379->6379/tcp                                                                  valkey/valkey:8.0.14-alpine
+ai_memory_budget_48d-gateway         Up 2 hours                   127.0.0.1:18090->8080/tcp                                                                  python:3.12-slim
+ai_memory_budget_48d-provider        Up 2 hours                   127.0.0.1:18091->8080/tcp                                                                  python:3.12-slim
+ai_memory_budget_48d-postgres        Up 2 hours (healthy)         127.0.0.1:55474->5432/tcp                                                                  pgvector/pgvector:pg16
+ai_memory_security_48c1_v-app        Up 3 hours (healthy)         127.0.0.1:8113->8090/tcp                                                                   ai-memory-security48c1-accept:local
+ai_memory_security_48c1_v-postgres   Up 3 hours (healthy)         127.0.0.1:55473->5432/tcp                                                                  pgvector/pgvector:pg16
+ai_memory_security_48c1-postgres     Up 4 hours (healthy)         127.0.0.1:55472->5432/tcp                                                                  pgvector/pgvector:pg16
+ai_memory_security_48c-postgres      Up 6 hours (healthy)         127.0.0.1:55468->5432/tcp                                                                  pgvector/pgvector:pg16
+prokatdesk-app                       Up 18 hours (healthy)        127.0.0.1:3050->3000/tcp                                                                   prokatdesk-prokatdesk-app
+prokatdesk-worker                    Up 18 hours                  3000/tcp                                                                                   prokatdesk-prokatdesk-worker
+prokatdesk-postgres                  Up 19 hours (healthy)        127.0.0.1:5437->5432/tcp                                                                   postgres:16.16-alpine
+ams-pytest-vk                        Up 19 hours                  6379/tcp                                                                                   valkey/valkey:8.1.13-alpine
+ams-pytest-pg                        Up 19 hours                  5432/tcp                                                                                   postgres:16.16-alpine
+ai-media-studio-postgres-1           Up 21 hours (healthy)        5432/tcp                                                                                   postgres:16.16-alpine
+mebelcalc-app                        Up 21 hours (healthy)        127.0.0.1:3040->3000/tcp                                                                   mebelcalc-mebelcalc-app
+mebelcalc-postgres                   Up 21 hours (healthy)        127.0.0.1:5436->5432/tcp                                                                   postgres:16.16-alpine
+open-webui                           Up 26 hours (healthy)        127.0.0.1:3005->8080/tcp                                                                   ghcr.io/open-webui/open-webui:main
+tandyr-backend                       Up 27 hours (healthy)        0.0.0.0:8020->8000/tcp, [::]:8020->8000/tcp                                                tandyropt-tandyr-backend
+tandyr-frontend                      Up 27 hours (healthy)        0.0.0.0:3020->3000/tcp, [::]:3020->3000/tcp                                                tandyropt-tandyr-frontend
+ai-media-studio-valkey-1             Up 21 hours (healthy)        6379/tcp                                                                                   valkey/valkey:8.1.13-alpine
+tandyr-postgres                      Up 28 hours (healthy)        127.0.0.1:5435->5432/tcp                                                                   postgres:16.6-alpine
+lightcrm-frontend                    Up 28 hours (healthy)        0.0.0.0:3010->3000/tcp, [::]:3010->3000/tcp                                                lightcrm-lightcrm-frontend
+lightcrm-backend                     Up 28 hours (healthy)        0.0.0.0:8010->8000/tcp, [::]:8010->8000/tcp                                                lightcrm-lightcrm-backend
+lightcrm-postgres                    Up 28 hours (healthy)        127.0.0.1:5434->5432/tcp                                                                   postgres:16.6-alpine
+services-auth-email-worker-1         Up 28 hours                  8000/tcp                                                                                   services-auth-email-worker
+services-auth-frontend-1             Up 28 hours                  0.0.0.0:3001->8080/tcp, [::]:3001->8080/tcp                                                services-auth-frontend
+services-auth-backend-1              Up 28 hours (healthy)        0.0.0.0:8001->8000/tcp, [::]:8001->8000/tcp                                                a8337496807d
+services-ai-memory-1                 Up 28 hours (healthy)        0.0.0.0:8090->8090/tcp, [::]:8090->8090/tcp                                                1fe2c02f37b8
+services-ai-gateway-1                Up 28 hours (healthy)        0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp                                                ad25e6ca463f
+services-audio-transcription-1       Up 28 hours (healthy)        0.0.0.0:8083->8083/tcp, [::]:8083->8083/tcp                                                56ac8a96e024
+services-auth-postgres-1             Up 28 hours (healthy)        5432/tcp                                                                                   postgres:16.6-alpine
+services-memory-postgres-1           Up 4 hours (healthy)         5432/tcp                                                                                   pgvector/pgvector:pg16
+services-mailpit-1                   Up 28 hours (healthy)        0.0.0.0:1025->1025/tcp, [::]:1025->1025/tcp, 0.0.0.0:8025->8025/tcp, [::]:8025->8025/tcp   axllent/mailpit:v1.21.8
+services-auth-valkey-1               Up 28 hours (healthy)        6379/tcp                                                                                   valkey/valkey:8.0.1-alpine
+exit: 0

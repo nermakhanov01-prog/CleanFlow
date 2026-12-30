@@ -1,0 +1,5 @@
+timestamp: 2026-12-29T19:51:54+0500
+command: bash -lc curl -sS -m 5 http://127.0.0.1:8001/.well-known/jwks.json | python3 -c "import sys,json; d=json.load(sys.stdin); k=d[\"keys\"][0]; print(k.get(\"kid\"), k.get(\"alg\"), k.get(\"kty\"), k.get(\"use\"))"
+-----
+services-local-key-1 RS256 RSA sig
+exit: 0

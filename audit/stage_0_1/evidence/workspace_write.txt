@@ -1,0 +1,9 @@
+timestamp: 2026-12-29T19:51:54+0500
+command: bash -lc DST="$HOME/Developer/Projects/CleanFlow"; f="$DST/.stage01_write_test2"; echo ok > "$f"; cat "$f"; echo changed > "$f"; cat "$f"; rm "$f"; test ! -e "$f" && echo write_ok; xattr -l "$DST" || echo no_xattr; python3 -c "import os; p=os.path.realpath(\"$HOME/Developer/Projects/CleanFlow\"); print(p); print(\"icloud_desktop\", \"Desktop\" in p)"
+-----
+ok
+changed
+write_ok
+/Users/a/Developer/Projects/CleanFlow
+icloud_desktop False
+exit: 0
